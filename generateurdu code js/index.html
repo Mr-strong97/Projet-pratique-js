@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Codebar generator</title>
+</head>
+
+<body>
+    <section>
+        <h4>Generateur de code-barres</h4>
+        <div class="searchBar">
+            <input type="text" placeholder="Entrez un texte..." id="text">
+            <button id="buttonCodeBar">Generer</button>
+        </div>
+        <div id="box">
+            <img src="bars-code.png" alt="code bar">
+        </div>
+        <div id="pdfBox"></div>
+    </section>
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js" defer></script>
+
+</body>
+
+</html>

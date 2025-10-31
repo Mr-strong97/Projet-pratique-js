@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editeur de texte</title>
+    <link rel="stylesheet" href="styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/medium-editor@latest/dist/js/medium-editor.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/medium-editor@latest/dist/css/medium-editor.min.css">
+
+</head>
+
+<body>
+    <h1>Editeur de texte</h1>
+    <div class="editable">
+    </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var editor = new MediumEditor('.editable');
+    });
+  </script>
+</body>
+
+</html>

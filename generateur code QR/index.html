@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Generateur de QR code</title>
+</head>
+<body>
+
+    <section>
+        <label for="">Entrez un text ou un lien:</label>
+        <input type="text" class="qr_text" onchange="generateur()">
+        <div  class="qr_code"></div>
+    </section>
+
+
+
+    <!-- code script -->
+
+
+    <script src="qrcode.min.js"></script>
+    <script type="text/javascript">
+        let qrText = document.querySelector(".qr_text");
+
+        function generateur(){
+
+         let qrCode = document.querySelector(".qr_code");
+         qrCode.style.display = "flex"
+         qrCode.innerHTML = ""; // pour innitialiser le contenu de la balise div
+         new QRCode(qrCode, qrText.value);
+
+         //Ensuite il faut effacer le contenu de notre champ input lorsque le code generer
+         qrText.value = "";
+
+        }
+    </script>
+    
+
+</body>
+</html>

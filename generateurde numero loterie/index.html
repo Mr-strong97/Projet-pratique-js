@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de numéros Loto</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Import local de html2pdf -->
+  <script defer src="html2pdf.bundle.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <section>
+    <div class="box__6-nb">
+      <p id="dataNow"></p>
+      <h2>Générateur de numéros de loto entre 0 et 49</h2>
+      <div class="box__5-nb">
+        <input type="text" readonly id="nb1" value="-">
+        <input type="text" readonly id="nb2" value="-">
+        <input type="text" readonly id="nb3" value="-">
+        <input type="text" readonly id="nb4" value="-">
+        <input type="text" readonly id="nb5" value="-">
+      </div>
+
+      <h2>Numéro chance entre 0 et 10</h2>
+      <div class="box__1-nb">
+        <input type="text" readonly id="nb6" value="-">
+      </div>
+
+      <div class="buttons">
+        <button onclick="generateNumber()">Générer</button>
+        <button onclick="generatePDF()">Télécharger le PDF</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

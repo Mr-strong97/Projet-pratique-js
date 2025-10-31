@@ -1,0 +1,38 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #17f;
+    height: 100vh;
+}
+h1{
+    margin: 20px;
+    color: #fff;
+    text-transform: uppercase;
+}
+.editable{
+    background-color: #fff;
+    width: 40%;
+    height: 350px;
+    overflow: auto;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    outline: 0;
+}
+button{
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ccc;
+}
+button:active{
+    color: #fff;  
+    background-color: #17f; 
+}

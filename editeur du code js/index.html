@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title> Code Editor</title>
+</head>
+<body>
+    <section>
+        <div class="code">
+            <label><img src="html-5 2.svg" width="25" height="25"><p>HTML</p></label>
+            <textarea oninput="rafraichir()" placeholder="Ecrivez du code HTML..." id="code_html" cols="30" rows="10"></textarea>
+
+             <label><img src="css-3 2.svg" width="25" height="25"><p>CSS</p></label>
+            <textarea oninput="rafraichir()"  placeholder="Ecrivez du code CSS..." id="code_css" cols="30" rows="10"></textarea>
+
+             <label><img src="nodejs 2.svg" width="25" height="25"><p>JS</p></label>
+             
+            <textarea oninput="rafraichir()"  placeholder="Ecrivez du code JS..." id="code_js" cols="30" rows="10"></textarea>
+        </div>
+
+        <iframe id="res"></iframe>
+    </section>
+
+
+
+    <script>
+        function rafraichir(){
+            let codeHtml = document.getElementById("code_html").value;
+
+             let codeCss="<style>" + document.getElementById("code_css").value +"</style>";
+              let codeJs ="<scri"+"pt>"+ document.getElementById("code_js").value+ "</scri"+"pt>";
+              let page = document.getElementById("res").contentWindow.document;
+
+              page.open();
+              page.write(codeHtml + codeCss + codeJs);
+              page.close();
+
+        }
+    </script>
+    
+</body>
+</html>

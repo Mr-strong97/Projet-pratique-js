@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeux memoire</title>
+</head>
+
+
+
+<body>
+
+
+
+
+    <!-- Zone d'affichage des messages de victoire -->
+    <div id="message"></div>
+
+    <!-- Zone d'affichage du nombre de tentatives -->
+    <div id="attemps"></div>
+
+    <!-- Zone principale où les cartes du jeu seront générées -->
+    <div id="memoryGame" class="memoryGame"></div>
+
+
+
+    <div id="message">
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Emilys+Candy&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=League+Spartan:wght@100..900&family=Monsieur+La+Doulaise&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Romanesco&family=Sen:wght@400..800&display=swap');
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+                transition: 0.5s;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+                background-color: #4070f4;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+            }
+
+            .memoryGame {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 0 15%;
+                margin: 0 auto;
+                justify-content: center;
+                border-radius: 6px;
+            }
+
+            .card {
+                width: 100px;
+                height: 100%;
+                margin: 5px;
+                position: relative;
+                cursor: pointer;
+                border-radius: 6px;
+                font-weight: bold;
+            }
+
+            .card .cardInner {
+                background: url(image.jpeg);
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                height: 100%;
+                width: 100%;
+                position: absolute;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 35px;
+                color: transparent;
+                transition: color 0.3s ease;
+                border-radius: 6px;
+            }
+
+            .card.flipped .cardInner {
+                color: #000;
+                background: #fff;
+                border-radius: 6px;
+            }
+            #message , #attemps{
+                margin-top: 20px;
+                color: #fff;
+                font-size: 40px;
+            }
+    
+        </style>
+
+
+          <!-- Début du script JavaScript -->
+    <script>
+        // Liste des lettres utilisées pour créer les cartes
+        const objets = [
+            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J',
+            'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T',
+            'U', 'V', 'W', 'X', 'Y', 'Z'
+        ];
+
+        // On duplique le tableau pour avoir deux exemplaires de chaque carte
+        const objetDoubles = objets.concat(objets);
+
+        // Fonction pour mélanger les cartes aléatoirement (algorithme de Fisher-Yates)
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1)); // Tire un indice aléatoire
+                [array[i], array[j]] = [array[j], array[i]]; // Échange les éléments
+            }
+        }
+
+        shuffle(objetDoubles); // On mélange les cartes avant de les afficher
+
+        // Sélection du conteneur du jeu
+        const memoryGame = document.getElementById("memoryGame");
+
+        // Création dynamique des cartes
+        objetDoubles.forEach(objet => {
+            const card = document.createElement('div'); // Crée une div pour la carte
+            card.classList.add('card'); // Ajoute la classe .card
+            card.dataset.card = objet; // Stocke la valeur (lettre) dans un attribut personnalisé
+            card.addEventListener('click', handleCardClick); // Ajoute un écouteur de clic
+
+            const cardInner = document.createElement('div'); // Crée la face intérieure
+            cardInner.textContent = objet; // Insère la lettre à l’intérieur
+            cardInner.classList.add('cardInner'); // Ajoute la classe .cardInner
+            card.appendChild(cardInner); // Met la face dans la carte
+            memoryGame.appendChild(card); // Ajoute la carte dans le jeu
+        });
+
+        // --- LOGIQUE DU JEU ---
+        let selectedCards = []; // Tableau pour stocker les deux cartes sélectionnées
+        let attemps = 0; // Compteur de tentatives
+
+        // Fonction exécutée lorsqu’on clique sur une carte
+        function handleCardClick() {
+            // On vérifie qu’il y a moins de 2 cartes sélectionnées et que celle-ci n’est pas déjà retournée
+            if (selectedCards.length < 2 && !this.classList.contains('flipped')) {
+                this.classList.add("flipped"); // Retourne la carte
+                selectedCards.push(this); // Ajoute cette carte au tableau
+
+                // Si deux cartes ont été sélectionnées
+                if (selectedCards.length === 2) {
+                    setTimeout(() => { // On attend 1 seconde avant de vérifier
+                        const [fisrtCard, secondCard] = selectedCards; // On récupère les deux cartes
+                        // Si les deux cartes ont la même valeur (même lettre)
+                        if (fisrtCard.dataset.card === secondCard.dataset.card) {
+                            fisrtCard.classList.add("matched"); // On les marque comme appariées
+                            secondCard.classList.add("matched");
+                            checkWin(); // Vérifie si toutes les paires sont trouvées
+                        } else {
+                            // Sinon, on les retourne à nouveau (on les cache)
+                            fisrtCard.classList.remove("flipped");
+                            secondCard.classList.remove("flipped");
+                        }
+                        selectedCards = []; // On vide la sélection
+                        attemps++; // On augmente le nombre de tentatives
+                        document.getElementById('attemps').textContent =
+                            "Nombre de tentatives : " + attemps; // On met à jour le compteur
+                    }, 1000);
+                }
+            }
+        };
+
+        // Fonction qui vérifie si toutes les cartes sont trouvées
+        function checkWin() {
+            const matchedCard = document.querySelectorAll('.matched'); // Sélectionne toutes les cartes trouvées
+            // Si le nombre de cartes appariées = nombre total de cartes
+            if (matchedCard.length === objets.length * 2) {
+                document.getElementById("message").textContent = 'Félicitations, vous avez gagné !'; // Affiche un message
+            }
+        }
+    </script>
+
+</body>
+
+</html>

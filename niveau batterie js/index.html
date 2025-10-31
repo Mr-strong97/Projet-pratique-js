@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Niveau batterie</title>
+</head>
+<body>
+    <section class="section">
+        <div class="boite">
+            <div class="text">
+                <h3>Niveau de la Batterie de votre Odinateur</h3>
+                <div class="batterie">
+                    <div class="niveau">
+                        <div class="pourcentage"></div>
+                    </div>
+                </div>
+                <div class="pourcent"></div>
+            </div>
+        </div>
+    </section>
+    
+
+
+    <script>
+        let pourcentage = document.querySelector('.pourcentage');
+        let pourcent = document.querySelector('.pourcent');
+        navigator.getBattery().then(function(battery){
+            
+            let calculBattery = battery.level * 100 + '%';
+            pourcentage.style.height = calculBattery;
+            pourcent.innerText = calculBattery
+        }
+    )
+        
+    </script>
+</body>
+</html>

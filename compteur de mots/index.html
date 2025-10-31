@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="boite">
+        <textarea placeholder="Ecrivez votre texte..."></textarea>
+        <div class="compteur">
+            <div class="nb_mots">
+                <span>0</span><br>
+                Mot(s)
+            </div>
+             <div class="nb_cara">
+                <span>0</span><br>
+                Caractere(s)
+            </div>
+        </div> 
+        </div>
+    </div>
+
+
+    <script>
+        let text = document.querySelector("textarea");
+        let nombresMots =  document.querySelector(".nb_mots span");
+        let nombresCaracteres = document.querySelector(".nb_cara span");
+
+
+        text.addEventListener("input", () => {
+            nombresCaracteres.innerHTML = text.value.length;
+
+            let strings = text.value.trim()
+            nombresMots.innerHTML = strings.split(/\s+/).filter((item)=> item).length;
+            
+        })
+    </script>
+
+</body>
+</html>
